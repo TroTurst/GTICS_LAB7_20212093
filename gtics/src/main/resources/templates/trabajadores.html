@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Trabajadores</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f5f5;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .header {
+      background-color: #FDB813;
+      padding: 30px 40px;
+      border-bottom: 3px solid #E5A50A;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 600;
+      color: #1a1a1a;
+      letter-spacing: -0.5px;
+    }
+
+    .header p {
+      margin-top: 8px;
+      color: #333;
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .table-container {
+      padding: 40px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background-color: #FDB813;
+      border-bottom: 2px solid #E5A50A;
+    }
+
+    th {
+      padding: 16px 20px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #1a1a1a;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #e8e8e8;
+      transition: background-color 0.2s ease;
+    }
+
+    tbody tr:hover {
+      background-color: #FFFBF0;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    td {
+      padding: 16px 20px;
+      font-size: 15px;
+      color: #333;
+    }
+
+    td:first-child {
+      font-weight: 600;
+      color: #1a1a1a;
+      width: 80px;
+    }
+
+    td:nth-child(2) {
+      font-weight: 500;
+    }
+
+    td:nth-child(3) {
+      color: #666;
+    }
+
+    .stats {
+      padding: 20px 40px;
+      background-color: #FFFBF0;
+      border-top: 1px solid #e8e8e8;
+      font-size: 13px;
+      color: #666;
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        padding: 20px;
+      }
+
+      .header h1 {
+        font-size: 22px;
+      }
+
+      .table-container {
+        padding: 20px;
+        overflow-x: auto;
+      }
+
+      th, td {
+        padding: 12px 10px;
+        font-size: 13px;
+      }
+
+      .stats {
+        padding: 15px 20px;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .container {
+        box-shadow: none;
+      }
+
+      tbody tr:hover {
+        background-color: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Lista de Trabajadores</h1>
+    <p>Registro de personal activo</p>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre Completo</th>
+        <th>Cargo</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="trabajador : ${trabajadores}">
+        <td th:text="${trabajador.id}">No hay datos</td>
+        <td th:text="${trabajador.nombre}">No hay datos</td>
+        <td th:text="${trabajador.cargo}">No hay datos</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="stats">
+    Sistema de Gestión de Personal
+  </div>
+</div>
+
+</body>
+</html>
